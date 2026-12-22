@@ -20,8 +20,10 @@ Current Workers:
 
 ## Branch policy
 
-**Always work on `main`.** Never push elsewhere. Repo lives at
-`louiscoplot-ui/motioncut` on GitHub.
+`main` is production: Render redeploys on every push to it. Work on a
+branch with a short English name. Before pushing to `main`, show Louis the
+change, the reason, the risk, how to check it and how to roll it back, and
+wait for his yes. Repo: `louiscoplot-ui/MotionCut`.
 
 ## Pipeline overview (`run_pipeline` in app.py)
 
@@ -106,7 +108,7 @@ The `/smoke` slash command runs this end-to-end and reports.
 2. `node --input-type=module --check < static/js/generate.js` for JS.
 3. Run `/smoke` to verify the pipeline still works.
 4. Commit with the body explaining the WHY (not WHAT).
-5. Push to `main`.
+5. Push to `main` once Louis has approved.
 6. Sub-agents: spawn `code-reviewer` for risky diffs.
 
 ## Available sub-agents (project-scoped)

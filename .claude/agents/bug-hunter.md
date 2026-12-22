@@ -29,7 +29,7 @@ bulleted list grouped by severity (CRITICAL / WARNING / INFO).
    `git stash list`
 
 5. **Working tree drift** vs the tracked branch:
-   `git status --short` then `git fetch && git log HEAD..origin/claude/motioncut-video-editor-nZFMP --oneline`
+   `git status --short` then `git fetch && git log HEAD..origin/main --oneline`
 
 6. **Worker contract regressions**: each Worker file should still
    define an `onmessage` handler and post at least one `ERROR`-shaped

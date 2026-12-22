@@ -48,7 +48,7 @@ done
 
 # 7) Verify the output
 URL=$(echo "$S" | python3 -c "import json,sys; print(json.load(sys.stdin).get('output_url',''))")
-[ -n "$URL" ] && ffprobe -v error -show_streams "/home/user/MotionCut$URL" 2>&1 | grep -E "codec_name|duration|width|height" | head -8
+[ -n "$URL" ] && ffprobe -v error -show_streams "$(git rev-parse --show-toplevel)$URL" 2>&1 | grep -E "codec_name|duration|width|height" | head -8
 
 # 8) Clean up
 pkill -f "flask --app app run" 2>/dev/null

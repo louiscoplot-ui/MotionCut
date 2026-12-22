@@ -17,16 +17,16 @@ End-of-sprint flow. Treat `$ARGUMENTS` as the commit summary line.
 3. **Smoke test** — spawn `smoke-tester`. If it reports FAIL, stop and
    show the failure; do NOT commit.
 
-4. **Show diff** — `git diff --stat` then ask the user to confirm the
-   scope is what they expect. Wait for confirmation before continuing.
+4. **Ask** — show `git diff --stat`, the reason, the risk, how to check it
+   and how to roll it back. Wait for a yes: step 6 deploys to production.
 
 5. **Commit** — stage only files actually changed in this session.
    Never `git add -A` (avoids staging .pyc, .DS_Store, etc.). Use a
    HEREDOC body that follows the project's commit style: one-line
-   summary = `$ARGUMENTS`, followed by 2-4 bullet "why" lines, plus
-   the Claude session footer.
+   summary = `$ARGUMENTS`, followed by 2-4 bullet "why" lines. English,
+   Louis's Git identity, no Claude footer.
 
-6. **Push** — `git push -u origin claude/motioncut-video-editor-nZFMP`.
+6. **Push** — `git push origin HEAD:main`.
    On network error, retry up to 4× with exponential backoff (2 s, 4 s,
    8 s, 16 s).
 
